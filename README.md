@@ -7,15 +7,15 @@ Proyecto de la **Clase 8** del curso *Desarrollo de Aplicaciones Móviles II* (C
 | Rama | Para qué |
 |---|---|
 | **`clase8-init`** (esta) | **Punto de partida**: una `List` simple y 7 `TODO` para convertirla en cuadrícula |
-| [`clase8`](https://github.com/marlonpya/MiniShop/tree/clase8) / `main` | **Proyecto terminado**: la solución para comparar al final |
+| [`clase8`](https://github.com/marlonpya/MiniShop/tree/clase8) | **Proyecto terminado**: la solución para comparar al final |
 
 > **Funciona sin internet.** Los productos son datos de ejemplo y las imágenes son íconos de SF Symbols. El código está en **inglés** (como en un equipo real) y los comentarios en **español**.
 
 ## Cómo empezar
 
-1. Descarga **esta rama**:
-   - En GitHub, elige **`clase8-init`** en el selector de ramas y luego **Code → Download ZIP**.
-   - O con git: `git clone -b clase8-init https://github.com/marlonpya/MiniShop.git`
+1. Descarga **esta rama** (es la rama por defecto del repositorio):
+   - En GitHub: **Code → Download ZIP** (ya estás en `clase8-init`).
+   - O con git: `git clone https://github.com/marlonpya/MiniShop.git`
 2. Abre `MiniShop.xcodeproj` con **Xcode 16 o posterior**.
 3. Elige un simulador con **iOS 17 o superior** y presiona **⌘R**.
 4. Verás los 12 productos en una **lista simple**. Al terminar los TODO será una cuadrícula con filtro, detalle y favoritos.

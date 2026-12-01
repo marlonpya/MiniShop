@@ -4,16 +4,37 @@
 
 Proyecto de la **Clase 8** del curso *Desarrollo de Aplicaciones Móviles II* (CIBERTEC): **Tema 8, colecciones en cuadrícula** con SwiftUI (`LazyVGrid`).
 
+| Rama | Para qué |
+|---|---|
+| [`clase8-init`](https://github.com/marlonpya/MiniShop/tree/clase8-init) | **Punto de partida** de la clase: una `List` simple y 7 `TODO` para convertirla en cuadrícula |
+| [`clase8`](https://github.com/marlonpya/MiniShop/tree/clase8) / `main` | **Proyecto terminado**: la solución para comparar |
+
+> En clase descarga **`clase8-init`**. Usa esta rama (`clase8`) al final para comparar tu código.
+
 Una tienda pequeña: los productos se muestran en una **cuadrícula que se adapta al tamaño de la pantalla**, se filtran por categoría y se marcan como favoritos desde el detalle.
 
 > **Funciona sin internet.** Los productos son datos de ejemplo y las imágenes son íconos de SF Symbols. El código está en **inglés** (como en un equipo real) y los comentarios en **español**.
 
 ## Cómo abrirlo
 
-1. Descarga el repositorio: **Code → Download ZIP**, o `git clone https://github.com/marlonpya/MiniShop.git`.
+1. Descarga el repositorio: **Code → Download ZIP** (rama `main` o `clase8`), o `git clone https://github.com/marlonpya/MiniShop.git`.
 2. Abre `MiniShop.xcodeproj` con **Xcode 16 o posterior**.
 3. Elige un simulador con **iOS 17 o superior** y presiona **⌘R**.
 4. Gira el simulador (**⌘ →**): la cuadrícula pasa de 2 a más columnas sola.
+
+## Del inicio a la solución
+
+Qué resolvió cada `TODO` de la rama `clase8-init`:
+
+| TODO | Archivo | Solución |
+|---|---|---|
+| 1 | `ProductGridView` | `columns = [GridItem(.adaptive(minimum: 160), spacing: 16)]` |
+| 2 | `ProductGridView` | `List` → `ScrollView` + `LazyVGrid(columns:spacing:)` |
+| 3 | `ProductCard` | Fondo de color con el ícono, nombre con `lineLimit(2, reservesSpace: true)` y precio |
+| 4 | ViewModel + `ProductGridView` | `selectedCategory`, `filteredProducts` y `Picker` segmentado |
+| 5 | `ProductGridView` | `NavigationLink(value:)`, `.buttonStyle(.plain)` y `navigationDestination(for:)` |
+| 6 | ViewModel + `ProductDetailView` | `toggleFavorite(_:)`, `isFavorite(_:)` y el botón Agregar / Quitar |
+| 7 | `ProductCard` | Corazón en la esquina con `.overlay(alignment: .topTrailing)` |
 
 ## Arquitectura (MVVM)
 

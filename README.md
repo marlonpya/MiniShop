@@ -1,13 +1,13 @@
 # MiniShop: cuadrículas con SwiftUI
 
-[![Compilar](https://github.com/marlonpya/MiniShop/actions/workflows/compilar.yml/badge.svg)](https://github.com/marlonpya/MiniShop/actions/workflows/compilar.yml)
+[![Compilar](https://github.com/marlonpya/MiniShop/actions/workflows/compilar.yml/badge.svg?branch=clase8)](https://github.com/marlonpya/MiniShop/actions/workflows/compilar.yml?query=branch%3Aclase8)
 
 Proyecto de la **Clase 8** del curso *Desarrollo de Aplicaciones Móviles II* (CIBERTEC): **Tema 8, colecciones en cuadrícula** con SwiftUI (`LazyVGrid`).
 
 | Rama | Para qué |
 |---|---|
-| [`clase8-init`](https://github.com/marlonpya/MiniShop/tree/clase8-init) | **Punto de partida** de la clase: una `List` simple y 7 `TODO` para convertirla en cuadrícula |
-| [`clase8`](https://github.com/marlonpya/MiniShop/tree/clase8) / `main` | **Proyecto terminado**: la solución para comparar |
+| [`clase8-init`](https://github.com/marlonpya/MiniShop/tree/clase8-init) (por defecto) | **Punto de partida** de la clase: una `List` simple y 7 `TODO` para convertirla en cuadrícula |
+| **`clase8`** (esta) | **Proyecto terminado**: la solución para comparar |
 
 > En clase descarga **`clase8-init`**. Usa esta rama (`clase8`) al final para comparar tu código.
 
@@ -17,7 +17,7 @@ Una tienda pequeña: los productos se muestran en una **cuadrícula que se adapt
 
 ## Cómo abrirlo
 
-1. Descarga el repositorio: **Code → Download ZIP** (rama `main` o `clase8`), o `git clone https://github.com/marlonpya/MiniShop.git`.
+1. Descarga **esta rama**: elige **`clase8`** en el selector de ramas y luego **Code → Download ZIP**, o `git clone -b clase8 https://github.com/marlonpya/MiniShop.git`.
 2. Abre `MiniShop.xcodeproj` con **Xcode 16 o posterior**.
 3. Elige un simulador con **iOS 17 o superior** y presiona **⌘R**.
 4. Gira el simulador (**⌘ →**): la cuadrícula pasa de 2 a más columnas sola.

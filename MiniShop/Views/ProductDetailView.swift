@@ -5,39 +5,24 @@ struct ProductDetailView: View {
     // No es @State: el ViewModel lo creó la cuadrícula y aquí solo se usa.
     let viewModel: ProductGridViewModel
 
-    // Se consulta al ViewModel para tener el valor actualizado.
-    private var isFavorite: Bool { viewModel.isFavorite(product) }
-
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                RoundedRectangle(cornerRadius: 24)
-                    .fill(product.category.color.gradient)
-                    .frame(height: 240)
-                    .overlay {
-                        Image(systemName: product.symbol)
-                            .font(.system(size: 96))
-                            .foregroundStyle(.white)
-                    }
-
-                Text(product.category.title.uppercased())
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                Image(systemName: product.symbol)
+                    .font(.system(size: 96))
+                    .foregroundStyle(product.category.color)
+                    .frame(maxWidth: .infinity)
 
                 Text(product.formattedPrice)
                     .font(.title.bold())
 
                 Text(product.details)
 
-                Button {
-                    viewModel.toggleFavorite(product)
-                } label: {
-                    Label(isFavorite ? "Quitar de favoritos" : "Agregar a favoritos",
-                          systemImage: isFavorite ? "heart.slash" : "heart")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(isFavorite ? .gray : .pink)
+                // TODO 6: Agrega un botón "Agregar a favoritos" / "Quitar de favoritos".
+                // - Al tocarlo llama a `viewModel.toggleFavorite(product)`.
+                // - Para el texto, pregunta `viewModel.isFavorite(product)`:
+                //   `product` es una COPIA (struct) y no cambia; el valor actual está en el ViewModel.
+                // - Usa `.buttonStyle(.borderedProminent)`.
             }
             .padding()
         }

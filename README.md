@@ -1,106 +1,73 @@
-# MiniShop: cuadrículas con SwiftUI
+# MiniShop · punto de partida (Clase 8)
 
-[![Compilar](https://github.com/marlonpya/MiniShop/actions/workflows/compilar.yml/badge.svg)](https://github.com/marlonpya/MiniShop/actions/workflows/compilar.yml)
+[![Compilar](https://github.com/marlonpya/MiniShop/actions/workflows/compilar.yml/badge.svg?branch=clase8-init)](https://github.com/marlonpya/MiniShop/actions/workflows/compilar.yml?query=branch%3Aclase8-init)
 
 Proyecto de la **Clase 8** del curso *Desarrollo de Aplicaciones Móviles II* (CIBERTEC): **Tema 8, colecciones en cuadrícula** con SwiftUI (`LazyVGrid`).
 
 | Rama | Para qué |
 |---|---|
-| [`clase8-init`](https://github.com/marlonpya/MiniShop/tree/clase8-init) | **Punto de partida** de la clase: una `List` simple y 7 `TODO` para convertirla en cuadrícula |
-| [`clase8`](https://github.com/marlonpya/MiniShop/tree/clase8) / `main` | **Proyecto terminado**: la solución para comparar |
-
-> En clase descarga **`clase8-init`**. Usa esta rama (`clase8`) al final para comparar tu código.
-
-Una tienda pequeña: los productos se muestran en una **cuadrícula que se adapta al tamaño de la pantalla**, se filtran por categoría y se marcan como favoritos desde el detalle.
+| **`clase8-init`** (esta) | **Punto de partida**: una `List` simple y 7 `TODO` para convertirla en cuadrícula |
+| [`clase8`](https://github.com/marlonpya/MiniShop/tree/clase8) / `main` | **Proyecto terminado**: la solución para comparar al final |
 
 > **Funciona sin internet.** Los productos son datos de ejemplo y las imágenes son íconos de SF Symbols. El código está en **inglés** (como en un equipo real) y los comentarios en **español**.
 
-## Cómo abrirlo
+## Cómo empezar
 
-1. Descarga el repositorio: **Code → Download ZIP** (rama `main` o `clase8`), o `git clone https://github.com/marlonpya/MiniShop.git`.
+1. Descarga **esta rama**:
+   - En GitHub, elige **`clase8-init`** en el selector de ramas y luego **Code → Download ZIP**.
+   - O con git: `git clone -b clase8-init https://github.com/marlonpya/MiniShop.git`
 2. Abre `MiniShop.xcodeproj` con **Xcode 16 o posterior**.
 3. Elige un simulador con **iOS 17 o superior** y presiona **⌘R**.
-4. Gira el simulador (**⌘ →**): la cuadrícula pasa de 2 a más columnas sola.
+4. Verás los 12 productos en una **lista simple**. Al terminar los TODO será una cuadrícula con filtro, detalle y favoritos.
 
-## Del inicio a la solución
+**Para ver los TODO en Xcode:** busca `TODO` con **⌘⇧F**, o abre el archivo y mira el menú de símbolos de la barra superior del editor.
 
-Qué resolvió cada `TODO` de la rama `clase8-init`:
+## Qué ya está hecho
 
-| TODO | Archivo | Solución |
+| Archivo | Estado |
+|---|---|
+| `Models/Product.swift` | ✅ Completo: `struct Product`, `enum Category`, precio en soles |
+| `Data/SampleProducts.swift` | ✅ Completo: 12 productos de ejemplo |
+| `ViewModels/ProductGridViewModel.swift` | 🟡 Solo `products`: falta el filtro y los favoritos |
+| `Views/ProductGridView.swift` | 🟡 Una `List`: hay que convertirla en cuadrícula |
+| `Views/ProductCard.swift` | 🟡 Solo texto: hay que diseñar la tarjeta |
+| `Views/ProductDetailView.swift` | 🟡 Muestra el producto: falta el botón de favorito |
+
+## Los 7 TODO (en orden)
+
+Después de cada paso la app **vuelve a compilar**: ejecútala y mira el cambio.
+
+| TODO | Archivo | Qué haces | Concepto |
+|---|---|---|---|
+| **1** | `ProductGridView` | Define `columns` con `GridItem(.adaptive(minimum: 160))` | `GridItem` |
+| **2** | `ProductGridView` | Cambia la `List` por `ScrollView` + `LazyVGrid` | Cuadrícula y *lazy* |
+| **3** | `ProductCard` | Diseña la tarjeta: color, ícono, nombre y precio | Celda reutilizable |
+| **4** | ViewModel + `ProductGridView` | `selectedCategory`, `filteredProducts` y un `Picker` | Filtro en el ViewModel |
+| **5** | `ProductGridView` | `NavigationLink(value:)` y `navigationDestination` | Navegación |
+| **6** | ViewModel + `ProductDetailView` | `toggleFavorite`, `isFavorite` y el botón del detalle | ViewModel compartido |
+| **7** | `ProductCard` | Corazón en la tarjeta si es favorito | `overlay` |
+
+### Pistas
+
+- **TODO 1–2:** `LazyVGrid` no tiene scroll propio: siempre va dentro de un `ScrollView`. Gira el simulador (**⌘ →**) y mira cuántas columnas aparecen.
+- **TODO 3:** `lineLimit(2, reservesSpace: true)` hace que todas las tarjetas midan igual aunque el nombre sea corto.
+- **TODO 4:** la selección es opcional (`Category?`), así que cada `tag` también: `Text("Todos").tag(Category?.none)` y `.tag(Optional(category))`.
+- **TODO 5:** si la tarjeta se ve azul, te falta `.buttonStyle(.plain)` en el `NavigationLink`.
+- **TODO 6:** busca por `id` con `firstIndex(where:)`, no por posición: la lista visible puede estar filtrada.
+- **TODO 6:** el detalle recibe una **copia** del producto (`struct`). Para saber si es favorito, pregúntale al ViewModel.
+
+### ¿Terminaste?
+
+1. Marca un favorito en el detalle y vuelve: la tarjeta debe mostrar el corazón.
+2. Compara tu código con la rama [`clase8`](https://github.com/marlonpya/MiniShop/tree/clase8).
+3. Sigue con los **retos** del README de la rama `clase8`: 3 columnas fijas, contador de favoritos y fila horizontal con `LazyHGrid`.
+
+## Errores comunes
+
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 1 | `ProductGridView` | `columns = [GridItem(.adaptive(minimum: 160), spacing: 16)]` |
-| 2 | `ProductGridView` | `List` → `ScrollView` + `LazyVGrid(columns:spacing:)` |
-| 3 | `ProductCard` | Fondo de color con el ícono, nombre con `lineLimit(2, reservesSpace: true)` y precio |
-| 4 | ViewModel + `ProductGridView` | `selectedCategory`, `filteredProducts` y `Picker` segmentado |
-| 5 | `ProductGridView` | `NavigationLink(value:)`, `.buttonStyle(.plain)` y `navigationDestination(for:)` |
-| 6 | ViewModel + `ProductDetailView` | `toggleFavorite(_:)`, `isFavorite(_:)` y el botón Agregar / Quitar |
-| 7 | `ProductCard` | Corazón en la esquina con `.overlay(alignment: .topTrailing)` |
-
-## Arquitectura (MVVM)
-
-```
-ProductGridView ──► ProductGridViewModel ──► SampleProducts
-ProductDetailView ─┘   (@Observable)          (datos de ejemplo)
-```
-
-- Las **vistas** solo dibujan.
-- El **ViewModel** guarda los productos, el filtro y los favoritos.
-- La cuadrícula y el detalle **comparten el mismo ViewModel**: un favorito marcado en el detalle aparece en la tarjeta al volver.
-
-## Estructura
-
-```
-MiniShop/
-├─ MiniShopApp.swift
-├─ Models/
-│  └─ Product.swift               struct Product + enum Category
-├─ Data/
-│  └─ SampleProducts.swift        12 productos de ejemplo
-├─ ViewModels/
-│  └─ ProductGridViewModel.swift  filtro, favoritos (@Observable)
-└─ Views/
-   ├─ ProductGridView.swift       ScrollView + LazyVGrid + Picker
-   ├─ ProductCard.swift           la "celda" reutilizable
-   └─ ProductDetailView.swift     detalle + botón de favorito
-```
-
-## Qué aprende cada archivo
-
-| Archivo | Concepto | Qué mirar |
-|---|---|---|
-| `Views/ProductGridView.swift` | `LazyVGrid` y `GridItem` | Las tres formas de columnas (A, B y C) comentadas para probar |
-| `Views/ProductCard.swift` | Celda reutilizable | `lineLimit(2, reservesSpace: true)` para que todas las tarjetas midan igual |
-| `ViewModels/ProductGridViewModel.swift` | MVVM | `filteredProducts` (propiedad calculada) y `toggleFavorite` (busca por id) |
-| `Views/ProductDetailView.swift` | Estado compartido | Recibe el ViewModel y pregunta `isFavorite(_:)` para ver el valor actual |
-| `Models/Product.swift` | Modelo | `struct` con `Identifiable` y `Hashable`; precio en soles con `.currency(code: "PEN")` |
-
-## Resumen: tipos de columna
-
-| `GridItem` | Qué hace | Cuándo usarlo |
-|---|---|---|
-| `.adaptive(minimum: 160)` | Tantas columnas de al menos 160 pt como quepan | Catálogos que deben verse bien en iPhone y iPad |
-| `.flexible()` | Un número fijo de columnas que se reparten el ancho | Siempre 2 o 3 columnas |
-| `.fixed(110)` | Columna de ancho exacto | Íconos o elementos de tamaño fijo |
-
-**¿Por qué "Lazy"?** `LazyVGrid` crea cada tarjeta solo cuando está por aparecer en pantalla. Con 12 productos no se nota; con 1 000, sí.
-
-**¿Lista o cuadrícula?** `List` para texto que se lee de arriba abajo (contactos, ajustes). Cuadrícula cuando lo importante es la imagen (fotos, productos, películas).
-
-## Pruébalo
-
-1. Cambia de categoría con el selector de arriba.
-2. Entra a un producto y toca **Agregar a favoritos**. Vuelve: la tarjeta muestra un corazón.
-3. Gira el simulador y mira cuántas columnas aparecen.
-4. En `ProductGridView.swift`, comenta la opción **A** y descomenta la **B**. Vuelve a girar el simulador.
-
-## Retos
-
-1. **Básico:** cambia a **3 columnas fijas** con `GridItem(.fixed(...))`.
-2. **Intermedio:** muestra cuántos favoritos hay en la barra de navegación (por ejemplo, `"MiniShop (3 ♥)"`). Pista: una propiedad calculada `favoritesCount` en el ViewModel.
-3. **Avanzado:** agrega arriba de la cuadrícula una fila horizontal de **Favoritos** con `ScrollView(.horizontal)` y `LazyHGrid`.
-
-**Evidencia:** captura o video corto del reto funcionando.
-
-## Lo que viene
-
-En el **Tema 9** los productos dejarán de venir de `SampleProducts` y llegarán de una **API REST**. Gracias a MVVM, solo cambia de dónde salen los datos; las vistas siguen iguales.
+| La cuadrícula no hace scroll | Falta el `ScrollView` | Envuelve el `LazyVGrid` en `ScrollView` |
+| Las tarjetas se ven azules | Estilo del `NavigationLink` | `.buttonStyle(.plain)` |
+| Tarjetas de distinta altura | Nombres de 1 y 2 líneas | `lineLimit(2, reservesSpace: true)` |
+| El Picker no marca la opción | El `tag` no es opcional | `.tag(Optional(category))` |
+| El botón del detalle no cambia de texto | Se lee la copia `product.isFavorite` | Pregunta al ViewModel: `isFavorite(_:)` |

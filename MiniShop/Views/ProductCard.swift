@@ -5,30 +5,18 @@ struct ProductCard: View {
     let product: Product
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            // Imagen: un ícono sobre fondo de color (no necesita internet)
-            RoundedRectangle(cornerRadius: 16)
-                .fill(product.category.color.gradient)
-                .frame(height: 120)
-                .overlay {
-                    Image(systemName: product.symbol)
-                        .font(.system(size: 44))
-                        .foregroundStyle(.white)
-                }
-                .overlay(alignment: .topTrailing) {
-                    if product.isFavorite {
-                        Image(systemName: "heart.fill")
-                            .foregroundStyle(.white)
-                            .padding(10)
-                    }
-                }
-
+        // TODO 3: Diseña la tarjeta.
+        // - Un `VStack(alignment: .leading, spacing: 8)` con:
+        //   1. `RoundedRectangle(cornerRadius: 16)` relleno con `product.category.color.gradient`,
+        //      de 120 pt de alto, y encima (`.overlay`) el ícono `Image(systemName: product.symbol)`.
+        //   2. El nombre con `.font(.headline)` y `.lineLimit(2, reservesSpace: true)`.
+        //   3. El precio `product.formattedPrice` en gris (`.secondary`).
+        //
+        // TODO 7: Si `product.isFavorite`, muestra un corazón (`heart.fill`) en la esquina
+        // superior derecha de la imagen con `.overlay(alignment: .topTrailing)`.
+        VStack(alignment: .leading) {
             Text(product.name)
-                .font(.headline)
-                .lineLimit(2, reservesSpace: true)   // todas las tarjetas con la misma altura
-
             Text(product.formattedPrice)
-                .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
     }

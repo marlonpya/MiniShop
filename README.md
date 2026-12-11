@@ -1,51 +1,78 @@
-# MiniShop: cuadrículas con SwiftUI
+# MiniShop: consumo de API REST con SwiftUI
 
-[![Compilar](https://github.com/marlonpya/MiniShop/actions/workflows/compilar.yml/badge.svg?branch=clase8)](https://github.com/marlonpya/MiniShop/actions/workflows/compilar.yml?query=branch%3Aclase8)
+[![Compilar](https://github.com/marlonpya/MiniShop/actions/workflows/compilar.yml/badge.svg?branch=clase9)](https://github.com/marlonpya/MiniShop/actions/workflows/compilar.yml?query=branch%3Aclase9)
 
-Proyecto de la **Clase 8** del curso *Desarrollo de Aplicaciones Móviles II* (CIBERTEC): **Tema 8, colecciones en cuadrícula** con SwiftUI (`LazyVGrid`).
+Proyecto de la **Clase 9** del curso *Desarrollo de Aplicaciones Móviles II* (CIBERTEC): **Tema 9, implementación de un API y servicios REST**, con SwiftUI (`URLSession`, `Codable` y `AsyncImage`).
 
 | Rama | Para qué |
 |---|---|
-| [`clase8-init`](https://github.com/marlonpya/MiniShop/tree/clase8-init) (por defecto) | **Punto de partida** de la clase: una `List` simple y 7 `TODO` para convertirla en cuadrícula |
-| **`clase8`** (esta) | **Proyecto terminado**: la solución para comparar |
+| [`clase9-init`](https://github.com/marlonpya/MiniShop/tree/clase9-init) | **Punto de partida** de la clase: la tienda de la clase 8 con datos de ejemplo y 5 `TODO` |
+| **`clase9`** (esta) | **Proyecto terminado**: la solución para comparar |
+| [`clase8`](https://github.com/marlonpya/MiniShop/tree/clase8) | La clase anterior (cuadrícula con datos locales) |
 
-> En clase descarga **`clase8-init`**. Usa esta rama (`clase8`) al final para comparar tu código.
+> En clase descarga **`clase9-init`**. Usa esta rama (`clase9`) al final para comparar tu código.
 
-Una tienda pequeña: los productos se muestran en una **cuadrícula que se adapta al tamaño de la pantalla**, se filtran por categoría y se marcan como favoritos desde el detalle.
+La tienda de la clase 8 ahora pide sus productos a una **API real**: [DummyJSON](https://dummyjson.com), gratis y sin clave. Muestra un indicador mientras carga, un mensaje con **Reintentar** si algo falla y las **imágenes remotas** de cada producto.
 
-> **Funciona sin internet.** Los productos son datos de ejemplo y las imágenes son íconos de SF Symbols. El código está en **inglés** (como en un equipo real) y los comentarios en **español**.
+> **Necesita internet.** Si no hay conexión, la app muestra el error y el botón Reintentar. El código está en **inglés** y los comentarios en **español**.
 
 ## Cómo abrirlo
 
-1. Descarga **esta rama**: elige **`clase8`** en el selector de ramas y luego **Code → Download ZIP**, o `git clone -b clase8 https://github.com/marlonpya/MiniShop.git`.
+1. Descarga **esta rama**: elige **`clase9`** en el selector de ramas y luego **Code → Download ZIP**, o `git clone -b clase9 https://github.com/marlonpya/MiniShop.git`.
 2. Abre `MiniShop.xcodeproj` con **Xcode 16 o posterior**.
 3. Elige un simulador con **iOS 17 o superior** y presiona **⌘R**.
-4. Gira el simulador (**⌘ →**): la cuadrícula pasa de 2 a más columnas sola.
+4. Prueba el error: menú **⋯** (arriba a la derecha) → **Simular error**. La app pide `dummyjson.com/http/500` y muestra *"El servidor respondió con el código 500"*.
+
+## La API
+
+```
+GET https://dummyjson.com/products?limit=30&select=title,description,category,price,thumbnail
+```
+
+Ábrela en el navegador para ver el JSON:
+
+```json
+{
+  "products": [
+    { "id": 1, "title": "Essence Mascara Lash Princess", "description": "...",
+      "category": "beauty", "price": 9.99, "thumbnail": "https://cdn.dummyjson.com/..." }
+  ],
+  "total": 194, "skip": 0, "limit": 30
+}
+```
+
+| Parámetro | Qué hace |
+|---|---|
+| `limit=30` | Solo los 30 primeros productos (4 categorías: `beauty`, `fragrances`, `furniture`, `groceries`) |
+| `select=...` | Solo los campos que usa la app: el JSON pesa menos |
+| `/http/500` | DummyJSON responde con el código que pidas (404, 500…): sirve para probar errores |
 
 ## Del inicio a la solución
 
-Qué resolvió cada `TODO` de la rama `clase8-init`:
+Qué resolvió cada `TODO` de la rama `clase9-init`:
 
 | TODO | Archivo | Solución |
 |---|---|---|
-| 1 | `ProductGridView` | `columns = [GridItem(.adaptive(minimum: 160), spacing: 16)]` |
-| 2 | `ProductGridView` | `List` → `ScrollView` + `LazyVGrid(columns:spacing:)` |
-| 3 | `ProductCard` | Fondo de color con el ícono, nombre con `lineLimit(2, reservesSpace: true)` y precio |
-| 4 | ViewModel + `ProductGridView` | `selectedCategory`, `filteredProducts` y `Picker` segmentado |
-| 5 | `ProductGridView` | `NavigationLink(value:)`, `.buttonStyle(.plain)` y `navigationDestination(for:)` |
-| 6 | ViewModel + `ProductDetailView` | `toggleFavorite(_:)`, `isFavorite(_:)` y el botón Agregar / Quitar |
-| 7 | `ProductCard` | Corazón en la esquina con `.overlay(alignment: .topTrailing)` |
+| 1 | `Models/ProductDTO.swift` | `enum CodingKeys`: `name = "title"`, `details = "description"`, `imageURL = "thumbnail"` |
+| 2 | `Services/ProductAPIService.swift` | `URL(string:)`, `URLSession.shared.data(from:)` y `JSONDecoder().decode(ProductsResponse.self, from:)` |
+| 3 | `Services/ProductAPIService.swift` | `guard (200...299).contains(http.statusCode) else { throw APIError.badStatus(...) }` |
+| 4 | `ViewModels/ProductGridViewModel.swift` | En el `catch`: `state = .failed(error.localizedDescription)` |
+| 5 | `Views/ProductImage.swift` | `AsyncImage(url:)` con `phase`: cargando, imagen y error |
 
-## Arquitectura (MVVM)
+## Arquitectura (MVVM + servicio)
 
 ```
-ProductGridView ──► ProductGridViewModel ──► SampleProducts
-ProductDetailView ─┘   (@Observable)          (datos de ejemplo)
+ProductGridView ──► ProductGridViewModel ──► ProductAPIService ──► dummyjson.com
+ProductDetailView ─┘  (@Observable, LoadState)   (URLSession)
+                                                    │
+                                      JSON ─► ProductDTO ─► Product
+                                             (Decodable)   (modelo de la app)
 ```
 
-- Las **vistas** solo dibujan.
-- El **ViewModel** guarda los productos, el filtro y los favoritos.
-- La cuadrícula y el detalle **comparten el mismo ViewModel**: un favorito marcado en el detalle aparece en la tarjeta al volver.
+- Las **vistas** solo dibujan según el estado: `loading`, `loaded` o `failed`.
+- El **ViewModel** pide los datos, guarda el estado y los favoritos.
+- El **servicio** hace la petición HTTP, revisa el código de respuesta y decodifica el JSON.
+- El **DTO** tiene la forma del JSON; `toProduct()` lo convierte en el `Product` que usan las vistas.
 
 ## Estructura
 
@@ -53,54 +80,37 @@ ProductDetailView ─┘   (@Observable)          (datos de ejemplo)
 MiniShop/
 ├─ MiniShopApp.swift
 ├─ Models/
-│  └─ Product.swift               struct Product + enum Category
+│  ├─ Product.swift               struct Product + enum Category (categorías de la API)
+│  └─ ProductDTO.swift            ProductsResponse + ProductDTO (Decodable, CodingKeys)
+├─ Services/
+│  └─ ProductAPIService.swift     URLSession + APIError
 ├─ Data/
-│  └─ SampleProducts.swift        12 productos de ejemplo
+│  └─ SampleProducts.swift        datos para las vistas previas (#Preview)
 ├─ ViewModels/
-│  └─ ProductGridViewModel.swift  filtro, favoritos (@Observable)
+│  └─ ProductGridViewModel.swift  LoadState, carga, filtro y favoritos
 └─ Views/
-   ├─ ProductGridView.swift       ScrollView + LazyVGrid + Picker
-   ├─ ProductCard.swift           la "celda" reutilizable
-   └─ ProductDetailView.swift     detalle + botón de favorito
+   ├─ ProductGridView.swift       estados + cuadrícula + menú "Simular error"
+   ├─ ProductCard.swift           la celda de la cuadrícula
+   ├─ ProductImage.swift          AsyncImage reutilizable
+   └─ ProductDetailView.swift     detalle + favorito
 ```
 
 ## Qué aprende cada archivo
 
 | Archivo | Concepto | Qué mirar |
 |---|---|---|
-| `Views/ProductGridView.swift` | `LazyVGrid` y `GridItem` | Las tres formas de columnas (A, B y C) comentadas para probar |
-| `Views/ProductCard.swift` | Celda reutilizable | `lineLimit(2, reservesSpace: true)` para que todas las tarjetas midan igual |
-| `ViewModels/ProductGridViewModel.swift` | MVVM | `filteredProducts` (propiedad calculada) y `toggleFavorite` (busca por id) |
-| `Views/ProductDetailView.swift` | Estado compartido | Recibe el ViewModel y pregunta `isFavorite(_:)` para ver el valor actual |
-| `Models/Product.swift` | Modelo | `struct` con `Identifiable` y `Hashable`; precio en soles con `.currency(code: "PEN")` |
+| `Models/ProductDTO.swift` | `Codable` | `CodingKeys` cuando el nombre en Swift no es igual a la clave del JSON |
+| `Services/ProductAPIService.swift` | `URLSession` + `async/await` | Los 4 pasos: URL → GET → código HTTP → decodificar |
+| `Services/ProductAPIService.swift` | Errores propios | `APIError: LocalizedError` con mensajes en español |
+| `ViewModels/ProductGridViewModel.swift` | Estados de carga | `enum LoadState` y `loadProducts()` con `do / catch` |
+| `Views/ProductGridView.swift` | Pantallas por estado | `switch viewModel.state`, `.task`, `.refreshable` y `ContentUnavailableView` |
+| `Views/ProductImage.swift` | `AsyncImage` | `phase`: `.empty`, `.success`, `.failure` |
 
-## Resumen: tipos de columna
+## Códigos HTTP que hay que conocer
 
-| `GridItem` | Qué hace | Cuándo usarlo |
+| Código | Significa | En la app |
 |---|---|---|
-| `.adaptive(minimum: 160)` | Tantas columnas de al menos 160 pt como quepan | Catálogos que deben verse bien en iPhone y iPad |
-| `.flexible()` | Un número fijo de columnas que se reparten el ancho | Siempre 2 o 3 columnas |
-| `.fixed(110)` | Columna de ancho exacto | Íconos o elementos de tamaño fijo |
-
-**¿Por qué "Lazy"?** `LazyVGrid` crea cada tarjeta solo cuando está por aparecer en pantalla. Con 12 productos no se nota; con 1 000, sí.
-
-**¿Lista o cuadrícula?** `List` para texto que se lee de arriba abajo (contactos, ajustes). Cuadrícula cuando lo importante es la imagen (fotos, productos, películas).
-
-## Pruébalo
-
-1. Cambia de categoría con el selector de arriba.
-2. Entra a un producto y toca **Agregar a favoritos**. Vuelve: la tarjeta muestra un corazón.
-3. Gira el simulador y mira cuántas columnas aparecen.
-4. En `ProductGridView.swift`, comenta la opción **A** y descomenta la **B**. Vuelve a girar el simulador.
-
-## Retos
-
-1. **Básico:** cambia a **3 columnas fijas** con `GridItem(.fixed(...))`.
-2. **Intermedio:** muestra cuántos favoritos hay en la barra de navegación (por ejemplo, `"MiniShop (3 ♥)"`). Pista: una propiedad calculada `favoritesCount` en el ViewModel.
-3. **Avanzado:** agrega arriba de la cuadrícula una fila horizontal de **Favoritos** con `ScrollView(.horizontal)` y `LazyHGrid`.
-
-**Evidencia:** captura o video corto del reto funcionando.
-
-## Lo que viene
-
-En el **Tema 9** los productos dejarán de venir de `SampleProducts` y llegarán de una **API REST**. Gracias a MVVM, solo cambia de dónde salen los datos; las vistas siguen iguales.
+| **200** | OK | Se decodifica el JSON |
+| **404** | No encontrado (URL mal escrita) | `APIError.badStatus(404)` |
+| **500** | Error del servidor | `APIError.badStatus(500)` (prueba con *Simular error*) |
+| — | Sin conexión | `APIError.offline` |

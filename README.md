@@ -6,7 +6,7 @@ Proyecto de la **Clase 9** del curso *Desarrollo de Aplicaciones Móviles II* (C
 
 | Rama | Para qué |
 |---|---|
-| **`clase9-init`** (esta) | **Punto de partida**: la tienda con datos de ejemplo y 5 `TODO` para traerlos de una API |
+| **`clase9-init`** (esta, por defecto) | **Punto de partida**: la tienda con datos de ejemplo y 5 `TODO` para traerlos de una API |
 | [`clase9`](https://github.com/marlonpya/MiniShop/tree/clase9) | **Proyecto terminado**: la solución para comparar al final |
 
 Vamos a cambiar los productos de ejemplo por los de una **API real**: [DummyJSON](https://dummyjson.com), gratis y sin clave.
@@ -15,7 +15,9 @@ Vamos a cambiar los productos de ejemplo por los de una **API real**: [DummyJSON
 
 ## Cómo empezar
 
-1. Descarga **esta rama**: elige **`clase9-init`** en el selector de ramas y luego **Code → Download ZIP**, o `git clone -b clase9-init https://github.com/marlonpya/MiniShop.git`.
+1. Descarga **esta rama** (es la rama por defecto del repositorio):
+   - En GitHub: **Code → Download ZIP** (ya estás en `clase9-init`).
+   - O con git: `git clone https://github.com/marlonpya/MiniShop.git`
 2. Abre `MiniShop.xcodeproj` con **Xcode 16 o posterior**.
 3. Elige un simulador con **iOS 17 o superior** y presiona **⌘R**.
 4. Verás 8 productos de ejemplo, sin imágenes. Al terminar los TODO serán **30 productos de la API con sus fotos**.

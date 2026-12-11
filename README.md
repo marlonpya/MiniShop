@@ -6,7 +6,7 @@ Proyecto de la **Clase 9** del curso *Desarrollo de Aplicaciones Móviles II* (C
 
 | Rama | Para qué |
 |---|---|
-| [`clase9-init`](https://github.com/marlonpya/MiniShop/tree/clase9-init) | **Punto de partida** de la clase: la tienda de la clase 8 con datos de ejemplo y 5 `TODO` |
+| [`clase9-init`](https://github.com/marlonpya/MiniShop/tree/clase9-init) (por defecto) | **Punto de partida** de la clase: la tienda de la clase 8 con datos de ejemplo y 5 `TODO` |
 | **`clase9`** (esta) | **Proyecto terminado**: la solución para comparar |
 | [`clase8`](https://github.com/marlonpya/MiniShop/tree/clase8) | La clase anterior (cuadrícula con datos locales) |
 

@@ -22,14 +22,15 @@ struct ProductDTO: Decodable {
     let price: Double
     let imageURL: String
 
-    // CodingKeys: relaciona cada propiedad con su clave en el JSON.
-    // Si una propiedad se llama igual que la clave, basta con escribir el caso.
-    enum CodingKeys: String, CodingKey {
-        case id, category, price
-        case name = "title"             // en el JSON se llama "title"
-        case details = "description"    // "description"
-        case imageURL = "thumbnail"     // "thumbnail"
-    }
+    // TODO 1: agrega el enum CodingKeys.
+    // Sin él, Swift busca en el JSON las claves "name", "details" e "imageURL",
+    // que NO existen (se llaman "title", "description" y "thumbnail") y la decodificación falla.
+    //
+    // enum CodingKeys: String, CodingKey {
+    //     case id, category, price
+    //     case name = "title"
+    //     ...
+    // }
 
     // Convierte el DTO en el modelo de la app.
     // Devuelve nil si la categoría no es una de las nuestras.

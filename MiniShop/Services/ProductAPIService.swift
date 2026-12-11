@@ -28,32 +28,21 @@ struct ProductAPIService {
     private let errorURL = "https://dummyjson.com/http/500"
 
     func fetchProducts(simulateError: Bool = false) async throws -> [Product] {
-        // 1. Armar la URL
-        guard let url = URL(string: simulateError ? errorURL : productsURL) else {
-            throw APIError.invalidURL
-        }
+        // TODO 2: pide los productos a la API (reemplaza las 2 líneas de abajo).
+        //   a) Arma la URL:   guard let url = URL(string: ...) else { throw APIError.invalidURL }
+        //      Si simulateError es true, usa errorURL; si no, productsURL.
+        //   b) Haz el GET:    try await URLSession.shared.data(from: url)
+        //      Si falla, lanza APIError.offline.
+        //   c) Decodifica:    try JSONDecoder().decode(ProductsResponse.self, from: data)
+        //      y convierte:   decoded.products.compactMap { $0.toProduct() }
+        //      Si falla, lanza APIError.decoding.
+        //
+        // TODO 3: entre b) y c), revisa el código HTTP de la respuesta:
+        //   guard let http = response as? HTTPURLResponse,
+        //         (200...299).contains(http.statusCode) else { throw APIError.badStatus(...) }
 
-        // 2. Hacer la petición GET. await: espera sin congelar la pantalla.
-        let result: (Data, URLResponse)
-        do {
-            result = try await URLSession.shared.data(from: url)
-        } catch {
-            throw APIError.offline
-        }
-        let (data, response) = result
-
-        // 3. Revisar el código HTTP: 200...299 es éxito; 404, 500... son errores.
-        guard let http = response as? HTTPURLResponse,
-              (200...299).contains(http.statusCode) else {
-            throw APIError.badStatus((response as? HTTPURLResponse)?.statusCode ?? 0)
-        }
-
-        // 4. Decodificar el JSON con Codable y convertir cada DTO en Product.
-        do {
-            let decoded = try JSONDecoder().decode(ProductsResponse.self, from: data)
-            return decoded.products.compactMap { $0.toProduct() }
-        } catch {
-            throw APIError.decoding
-        }
+        // Por ahora: espera 1 segundo y devuelve los datos de ejemplo (sin internet)
+        try await Task.sleep(for: .seconds(1))
+        return SampleProducts.all
     }
 }

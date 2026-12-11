@@ -38,8 +38,10 @@ final class ProductGridViewModel {
             products = try await service.fetchProducts(simulateError: simulateError)
             state = .loaded
         } catch {
-            // error.localizedDescription usa el mensaje de APIError
-            state = .failed(error.localizedDescription)
+            // TODO 4: muestra el error en la pantalla.
+            // Cambia el estado a .failed con el mensaje del error:
+            //   state = .failed(error.localizedDescription)
+            // (localizedDescription usa el texto de APIError.errorDescription)
         }
     }
 

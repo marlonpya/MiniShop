@@ -6,19 +6,12 @@ struct ProductCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            // Imagen: un ícono sobre fondo de color (no necesita internet)
-            RoundedRectangle(cornerRadius: 16)
-                .fill(product.category.color.gradient)
-                .frame(height: 120)
-                .overlay {
-                    Image(systemName: product.symbol)
-                        .font(.system(size: 44))
-                        .foregroundStyle(.white)
-                }
+            // Imagen remota (AsyncImage) con el favorito encima
+            ProductImage(product: product)
                 .overlay(alignment: .topTrailing) {
                     if product.isFavorite {
                         Image(systemName: "heart.fill")
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.pink)
                             .padding(10)
                     }
                 }

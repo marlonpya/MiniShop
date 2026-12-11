@@ -11,14 +11,8 @@ struct ProductDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                RoundedRectangle(cornerRadius: 24)
-                    .fill(product.category.color.gradient)
-                    .frame(height: 240)
-                    .overlay {
-                        Image(systemName: product.symbol)
-                            .font(.system(size: 96))
-                            .foregroundStyle(.white)
-                    }
+                // La misma imagen remota, más grande
+                ProductImage(product: product, height: 240)
 
                 Text(product.category.title.uppercased())
                     .font(.caption)

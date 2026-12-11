@@ -1,49 +1,53 @@
 import SwiftUI
 
 // Categorías de la tienda.
-// CaseIterable permite recorrerlas todas con Category.allCases (para el Picker).
+// Desde la clase 9 coinciden con las categorías de la API (DummyJSON):
+// el rawValue es el texto que llega en el JSON ("beauty", "fragrances"...).
 enum Category: String, CaseIterable, Identifiable {
-    case technology
-    case home
-    case sports
+    case beauty
+    case fragrances
+    case furniture
+    case groceries
 
     var id: Self { self }
 
     // Texto que ve el usuario
     var title: String {
         switch self {
-        case .technology: "Tecnología"
-        case .home: "Hogar"
-        case .sports: "Deportes"
+        case .beauty: "Belleza"
+        case .fragrances: "Perfumes"
+        case .furniture: "Muebles"
+        case .groceries: "Abarrotes"
         }
     }
 
-    // Color de fondo de las tarjetas de esta categoría
+    // Color de la categoría (fondo mientras carga la imagen)
     var color: Color {
         switch self {
-        case .technology: .blue
-        case .home: .orange
-        case .sports: .green
+        case .beauty: .pink
+        case .fragrances: .purple
+        case .furniture: .brown
+        case .groceries: .green
         }
     }
 }
 
-// Modelo de un producto.
-// Es un struct: solo guarda datos. La lógica vive en el ViewModel.
+// Modelo de un producto, el que usan las vistas.
+// No es Decodable: el JSON se lee con ProductDTO y luego se convierte a Product.
 // Identifiable: para ForEach. Hashable: para navegar con NavigationLink(value:).
 struct Product: Identifiable, Hashable {
     let id: Int
     let name: String
     let category: Category
     let price: Double
-    let symbol: String          // nombre de un ícono de SF Symbols
+    let imageURL: URL?          // imagen remota (clase 9); nil en los datos de ejemplo
     let details: String
     var isFavorite: Bool = false
 }
 
 extension Product {
-    // Precio en soles con el formato de Perú: "S/ 129.90"
+    // La API da los precios en dólares: "US$ 9.99"
     var formattedPrice: String {
-        price.formatted(.currency(code: "PEN").locale(Locale(identifier: "es_PE")))
+        price.formatted(.currency(code: "USD").locale(Locale(identifier: "es_PE")))
     }
 }
